@@ -21,6 +21,7 @@
     #    ../../services/hydra
     ../../services/mailserver.nix
     #    ../../services/pumpkin.nix
+    ../../services/jellyfin.nix
   ];
 
   net = {
