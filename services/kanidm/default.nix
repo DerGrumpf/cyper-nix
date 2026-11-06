@@ -17,6 +17,7 @@ let
     "synapse_users"
     "grafana_users"
     "vaultwarden_users"
+    "jellyfin_users"
   ];
 
   extraUsers = import ./kanidm_users.nix;
