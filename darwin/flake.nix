@@ -51,6 +51,11 @@
       url = "github:catppuccin/nix/release-26.05";
     };
 
+    xrcon = {
+      url = "git+https://git.cyperpunk.de/DerGrumpf/xrcon-rs.git";
+      inputs.nixpkgs-x86_64-darwin.follows = "nixpkgs";
+    };
+
   };
 
   outputs =

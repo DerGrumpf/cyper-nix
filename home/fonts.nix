@@ -8,5 +8,6 @@
     nerd-fonts.hack
     #    google-fonts
     corefonts
+    inter
   ];
 }
