@@ -152,6 +152,13 @@ in
           "/" = {
             tryFiles = "$uri $uri.html $uri/ =404";
           };
+          "/jellyfin" = {
+            proxyPass = "http://${upstream}:8096";
+            proxyWebsockets = true;
+            extraConfig = ''
+              proxy_buffering off;
+            '';
+          };
           "/grafana" = {
             proxyPass = "http://${upstream}:2342";
             proxyWebsockets = true;

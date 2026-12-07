@@ -93,6 +93,9 @@
       url = "gitlab:simple-nixos-mailserver/nixos-mailserver";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # declarative Jellyfin
+    declarative-jellyfin.url = "github:Sveske-Juice/declarative-jellyfin";
   };
 
   outputs =
@@ -225,6 +228,7 @@
             ./nixos
             inputs.impermanence.nixosModules.impermanence
             inputs.disko.nixosModules.disko
+            inputs.declarative-jellyfin.nixosModules.default
           ];
 
         in

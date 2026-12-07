@@ -5,6 +5,7 @@
     services = [
       "mastodon"
       "synapse"
+      "jellyfin"
     ];
   };
 }
