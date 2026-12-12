@@ -37,6 +37,7 @@
         WOODPECKER_GRPC_ADDR = ":9003";
         WOODPECKER_SERVER_ADDR = ":8002";
         WOODPECKER_PLUGINS_PRIVILEGED = "woodpeckerci/plugin-docker-buildx";
+        WOODPECKER_AGENT_LABELS = "backend=docker";
       };
       environmentFile = [
         config.sops.templates."woodpecker-server-secrets.env".path
