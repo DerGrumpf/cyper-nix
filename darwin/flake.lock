@@ -262,6 +262,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1790578696,
+        "narHash": "sha256-ZoxIApko70jCdbH3l20HWXOBaT2HZd87orzd2yJ9dVE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixvim": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -317,7 +333,29 @@
         "nixvim": "nixvim",
         "nur": "nur",
         "sops-nix": "sops-nix",
-        "spicetify-nix": "spicetify-nix"
+        "spicetify-nix": "spicetify-nix",
+        "xrcon": "xrcon"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "xrcon",
+          "nixpkgs-x86_64-darwin"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796256626,
+        "narHash": "sha256-/L4uvDrichl8boKZs0QaqdlSAeOezITK6Mhj8bAicAE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "65e6dc6424233dc80372f78d01e284978058c139",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     },
     "sops-nix": {
@@ -411,6 +449,28 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
+      }
+    },
+    "xrcon": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3",
+        "nixpkgs-x86_64-darwin": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1796303634,
+        "narHash": "sha256-ecpW6O+RtRjqgv0NsIp9o4VG12TCn23+2yGD+oQbpZE=",
+        "ref": "refs/heads/main",
+        "rev": "70adc37243b1102950aace68d8bbaa605d2bf540",
+        "revCount": 20,
+        "type": "git",
+        "url": "https://git.cyperpunk.de/DerGrumpf/xrcon-rs.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.cyperpunk.de/DerGrumpf/xrcon-rs.git"
       }
     }
   },

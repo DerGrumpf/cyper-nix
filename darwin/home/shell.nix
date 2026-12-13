@@ -1,4 +1,5 @@
 {
+  inputs,
   config,
   pkgs,
   ...
@@ -22,6 +23,8 @@
       zoxide
       lolcat
       cmatrix
+
+      inputs.xrcon.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     file = {

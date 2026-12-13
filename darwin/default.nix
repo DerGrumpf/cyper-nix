@@ -87,19 +87,27 @@
     nerd-fonts.fira-mono
     google-fonts
     corefonts
+    inter
   ];
 
   environment = {
     shells = [ pkgs.fish ];
     systemPath = [ "/opt/homebrew/bin" ];
     pathsToLink = [ "/Applications" ];
-    etc."hosts".text = lib.mkAfter ''
-      10.10.0.1  proxy.cyperpunk.de
-      10.10.0.2  controller.cyperpunk.de
-      10.10.0.3  mac.cyperpunk.de
-      10.10.0.30 node1.cyperpunk.de
-      10.10.0.31 node2.cyperpunk.de
-      10.10.0.40 desktop.cyperpunk.de
-    '';
+    etc = {
+      "hosts".text = lib.mkAfter ''
+        10.10.0.1  proxy.cyperpunk.de
+        10.10.0.2  controller.cyperpunk.de
+        10.10.0.3  mac.cyperpunk.de
+        10.10.0.30 node1.cyperpunk.de
+        10.10.0.31 node2.cyperpunk.de
+        10.10.0.40 desktop.cyperpunk.de
+      '';
+
+      "ntp.conf".text = ''
+        server ptbtime1.ptb.de
+      '';
+    };
   };
+
 }

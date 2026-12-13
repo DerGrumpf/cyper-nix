@@ -13,7 +13,9 @@
       };
       typst-preview = {
         enable = true;
-        settings = { };
+        settings = {
+          port = 11000;
+        };
       };
     };
     keymaps = [
