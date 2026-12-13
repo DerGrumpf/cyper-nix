@@ -56,7 +56,6 @@
     storage.path = "/storage/fast/mail";
     dkim.keyDirectory = "/storage/fast/mail/dkim";
     x509.useACMEHost = config.mailserver.fqdn;
-    localDnsResolver = false;
     accounts = {
       "${primaryUser}@cyperpunk.de" = {
         hashedPasswordFile = config.sops.secrets."mail/${primaryUser}".path;
@@ -70,4 +69,5 @@
       };
     };
   };
+  networking.nameservers = [ "127.0.0.1" ];
 }

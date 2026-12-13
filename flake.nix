@@ -96,6 +96,11 @@
 
     # declarative Jellyfin
     declarative-jellyfin.url = "github:Sveske-Juice/declarative-jellyfin";
+
+    floorp = {
+      url = "github:takilazy/floorp-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -202,6 +207,7 @@
                 overlays = [
                   (import ./overlays { inherit (inputs) nur; })
                   helium-flake.overlays.default
+                  inputs.floorp.overlays.default
                 ];
                 config.allowUnfree = true;
               };

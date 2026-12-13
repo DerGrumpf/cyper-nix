@@ -11,7 +11,7 @@ let
   certDir = "/var/lib/kanidm/tls";
 
   allServices = [
-    "mastodon_users"
+    #    "mastodon_users"
     "jupyterhub_users"
     "forgejo_users"
     "synapse_users"
@@ -43,10 +43,12 @@ in
       group = "kanidm";
       mode = "0440";
     };
-    "kanidm/mastodon_secret" = {
-      group = "kanidm";
-      mode = "0440";
-    };
+    /*
+        "kanidm/mastodon_secret" = {
+          group = "kanidm";
+          mode = "0440";
+        };
+    */
   };
 
   environment.persistence."/persist".directories = [
@@ -84,7 +86,7 @@ in
   };
 
   services.kanidm = {
-    package = pkgs.kanidmWithSecretProvisioning_1_11;
+    package = pkgs.kanidmWithSecretProvisioning_1_12;
 
     server = {
       enable = true;
@@ -161,19 +163,21 @@ in
           ];
         };
 
-        mastodon = {
-          allowInsecureClientDisablePkce = true;
-          displayName = "Mastodon";
-          originUrl = "https://mastodon.cyperpunk.de/auth/auth/openid_connect/callback";
-          originLanding = "https://mastodon.cyperpunk.de/";
-          basicSecretFile = config.sops.secrets."kanidm/mastodon_secret".path;
-          preferShortUsername = true;
-          scopeMaps.mastodon_users = [
-            "openid"
-            "profile"
-            "email"
-          ];
-        };
+        /*
+          mastodon = {
+                 allowInsecureClientDisablePkce = true;
+                 displayName = "Mastodon";
+                 originUrl = "https://mastodon.cyperpunk.de/auth/auth/openid_connect/callback";
+                 originLanding = "https://mastodon.cyperpunk.de/";
+                 basicSecretFile = config.sops.secrets."kanidm/mastodon_secret".path;
+                 preferShortUsername = true;
+                 scopeMaps.mastodon_users = [
+                   "openid"
+                   "profile"
+                   "email"
+                 ];
+               };
+        */
       };
     };
   };

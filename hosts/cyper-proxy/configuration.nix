@@ -4,7 +4,7 @@
     ./hardware-configuration.nix
     ../../services/nginx.nix
     ../../services/matrix
-    ../../services/mastodon.nix
+    #    ../../services/mastodon.nix
     ../../services/mail-relay.nix
     ../../services/dufs.nix
   ];
