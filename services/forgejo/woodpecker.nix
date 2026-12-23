@@ -28,6 +28,9 @@
   services = {
     woodpecker-server = {
       enable = true;
+      package = pkgs.woodpecker-server.overrideAttrs (old: {
+        tags = (old.tags or [ ]) ++ [ "sqlite" ];
+      });
       environment = {
         WOODPECKER_HOST = "https://git.cyperpunk.de/ci";
         WOODPECKER_GITEA = "true";
