@@ -9,7 +9,7 @@
     flavor = "mocha";
     cache.enable = true;
     cursors = {
-      enable = true;
+      enable = false;
       accent = "sapphire";
     };
   };
