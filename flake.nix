@@ -98,8 +98,13 @@
     declarative-jellyfin.url = "github:Sveske-Juice/declarative-jellyfin";
 
     floorp = {
-      url = "github:takilazy/floorp-nix";
+      url = "github:Floorp-Projects/Floorp-Nix";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    desktop-migu = {
+      url = "github:mercen-lee/desktop-migu";
+      flake = false;
     };
   };
 
@@ -207,7 +212,6 @@
                 overlays = [
                   (import ./overlays { inherit (inputs) nur; })
                   helium-flake.overlays.default
-                  inputs.floorp.overlays.default
                 ];
                 config.allowUnfree = true;
               };

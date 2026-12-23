@@ -29,6 +29,12 @@ local function bind_exec(list)
 	end
 end
 
+-- Desktop Migu
+bind_exec({
+	{ super .. " + P", "pgrep migu || migu" }, -- start (only one instance)
+	{ super .. " + SHIFT + P", "pkill migu" }, -- stop
+})
+
 -- Bind a list of { key, layout_msg } entries as layout actions
 local function bind_layout(list)
 	for _, b in ipairs(list) do

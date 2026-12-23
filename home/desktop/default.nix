@@ -5,6 +5,7 @@
     ./waybar
     ./gtk.nix
     ./qt.nix
+    ./migu.nix
   ];
 
   _module.args.compositor = "hyprland";
