@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   ...
 }:
@@ -31,6 +32,7 @@ in
 
   programs.floorp = {
     enable = true;
+    package = inputs.floorp.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
     policies.ExtensionSettings = {
       "adguardadblocker@adguard.com" = {
