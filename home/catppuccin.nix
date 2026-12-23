@@ -54,7 +54,7 @@ in
     yazi.enable = true;
     fish.enable = true;
     cursors = {
-      enable = true;
+      enable = false;
       accent = "sapphire";
     };
     hyprland.enable = false;
