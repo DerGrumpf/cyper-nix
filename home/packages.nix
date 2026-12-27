@@ -67,6 +67,7 @@
         orca-slicer
         localsend
         vlc
+        melonds
       ];
   };
 }

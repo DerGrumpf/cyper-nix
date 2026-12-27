@@ -106,6 +106,11 @@
       url = "github:mercen-lee/desktop-migu";
       flake = false;
     };
+
+    xrcon = {
+      url = "git+https://git.cyperpunk.de/DerGrumpf/xrcon-rs.git";
+      inputs.nixpkgs-x86_64-darwin.follows = "nixpkgs";
+    };
   };
 
   outputs =

@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   config,
   ...
@@ -21,6 +22,8 @@
       zoxide
       lolcat
       cmatrix
+
+      inputs.xrcon.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     persistence = {
