@@ -6,6 +6,7 @@
     ./gtk.nix
     ./qt.nix
     ./migu.nix
+    ./wacom.nix
   ];
 
   _module.args.compositor = "hyprland";
