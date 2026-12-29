@@ -6,6 +6,7 @@ let
       coreutils
       jq
       libnotify
+      slurp
     ];
     runtimeEnv.ICON = "${./monitor.png}"; # keep your current icon path
     text = builtins.readFile ./switch.sh;
@@ -33,6 +34,20 @@ let
     text = builtins.readFile ./pen.sh;
   };
 
+  wacom-finger = pkgs.writeShellApplication {
+    name = "wacom-finger";
+    runtimeInputs = with pkgs; [
+      evtest
+      coreutils
+      libnotify
+    ];
+    runtimeEnv = {
+      ICON_ON = "${./touch-on.png}";
+      ICON_OFF = "${./touch-off.png}";
+    };
+    text = builtins.readFile ./finger.sh;
+  };
+
   mkService = description: package: {
     Unit = {
       Description = description;
@@ -54,5 +69,6 @@ in
   systemd.user.services = {
     wacom-pad = mkService "Wacom pad buttons" wacom-pad;
     wacom-pen = mkService "Wacom pen clicks" wacom-pen;
+    wacom-finger = mkService "Wacom finger switch" wacom-finger;
   };
 }

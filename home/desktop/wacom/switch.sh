@@ -5,14 +5,21 @@ pinned() { hyprctl repl 'wacom_monitor'; }
 
 label() {
   case "$1" in
-    HDMI-A-2) echo "Left monitor" ;;
-    DP-1)     echo "Right monitor" ;;
+    HDMI-A-2) echo "Side monitor" ;;
+    DP-1)     echo "Main monitor" ;;
     *)        echo "Both monitors" ;;
   esac
 }
 
 pin() {
-  hyprctl eval "hl.config({ input = { tablet = { output = \"$1\" } } })"
+  local w h
+  read -r w h < <(hyprctl monitors -j | jq -r --arg o "$1" '
+    if $o == "" then
+      "\(map(.x + .width / .scale) | max | floor) \(map(.y + .height / .scale) | max | floor)"
+    else
+      .[] | select(.name == $o) | "\(.width / .scale | floor) \(.height / .scale | floor)"
+    end')
+  hyprctl eval "hl.config({ input = { tablet = { output = \"$1\", region_position = { 0, 0 }, region_size = { $w, $h } } } })"
   hyprctl eval "wacom_monitor = \"$1\""
 }
 
@@ -21,6 +28,12 @@ notify() {
 }
 
 case "${1:-}" in
+  box)
+    area=$(slurp -f '%x %y %w %h' </dev/null) || exit 0
+    read -r x y w h <<<"$area"
+    hyprctl eval "hl.config({ input = { tablet = { output = \"\", region_position = { $x, $y }, region_size = { $w, $h } } } })"
+    notify "Wacom" "Box: ${w}x${h}"
+    ;;
   both)
     pin ""
     notify "Wacom" "Both monitors"

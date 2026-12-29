@@ -7,6 +7,7 @@
       text = ''
         SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Wacom Intuos PT S 2 Pad", TAG+="uaccess", SYMLINK+="input/wacom-pad"
         SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Wacom Intuos PT S 2 Pen", TAG+="uaccess", SYMLINK+="input/wacom-pen"
+        SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Wacom Intuos PT S 2 Finger", TAG+="uaccess", SYMLINK+="input/wacom-finger"
       '';
     })
   ];
