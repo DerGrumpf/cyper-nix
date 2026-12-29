@@ -82,7 +82,6 @@ local autostart = {
 	"sleep 2 && waybar & disown",
 	"sleep 2 && waypaper --restore & disown",
 	"floorp",
-	"thunderbird",
 	"spotify",
 	"vesktop",
 	"kitty",

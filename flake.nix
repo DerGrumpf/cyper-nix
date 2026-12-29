@@ -217,6 +217,13 @@
                 overlays = [
                   (import ./overlays { inherit (inputs) nur; })
                   helium-flake.overlays.default
+
+                  # temporary: match version to the source metadata
+                  (final: prev: {
+                    waypaper = prev.waypaper.overrideAttrs (old: {
+                      version = "2.7";
+                    });
+                  })
                 ];
                 config.allowUnfree = true;
               };

@@ -2,6 +2,7 @@
   imports = [
     ./disko.nix
     ./hardware-configuration.nix
+    ./wacom.nix
     ../net-config.nix
     ../boot.nix
   ];
