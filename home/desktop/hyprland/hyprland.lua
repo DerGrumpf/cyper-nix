@@ -10,7 +10,7 @@ local theme = "-theme $HOME/.config/rofi/custom.rasi"
 local menu = "rofi -show drun " .. theme
 local filebrowser = "rofi -show filebrowser " .. theme
 local power = "rofi -show p -modi p:rofi-power-menu -theme $HOME/.config/rofi/power.rasi"
-local apps = "rofi -show window " .. theme
+local apps = "wacom-switch menu"
 local screenshot = "$HOME/Pictures/Screenshots/$(date +'%s_grim.png')"
 
 -- ── Helpers ───────────────────────────────────────────────────────────────────
@@ -200,6 +200,29 @@ local devices = {
 
 for _, d in ipairs(devices) do
 	hl.device(d)
+end
+
+-- ── Gestures ─────────────────────────────────────────────────────────────────
+
+-- wacom_monitor is set by the wacom-pad script ("" or nil = both)
+local function on_pinned(dispatcher)
+	return function()
+		if wacom_monitor and wacom_monitor ~= "" then
+			hl.dispatch(hl.dsp.focus({ monitor = wacom_monitor }))
+		end
+		hl.dispatch(dispatcher)
+	end
+end
+
+local gestures = {
+	left = hl.dsp.focus({ workspace = "m+1" }),
+	right = hl.dsp.focus({ workspace = "m-1" }),
+	up = hl.dsp.window.cycle_next(),
+	down = hl.dsp.window.cycle_next({ next = false }),
+}
+
+for direction, dispatcher in pairs(gestures) do
+	hl.gesture({ fingers = 3, direction = direction, action = on_pinned(dispatcher) })
 end
 
 -- ── Window Rules ─────────────────────────────────────────────────────────────
