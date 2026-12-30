@@ -61,6 +61,7 @@
         "https://hyprland.cachix.org"
         "https://nix-community.cachix.org"
         "https://cyper-cache.cachix.org"
+        "https://cache.lantian.pub/lantian"
       ];
       secret-key-files = [ config.sops.secrets."nix/cache_priv_key".path ];
       trusted-public-keys = [
@@ -69,6 +70,7 @@
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "cyper-cache.cachix.org-1:pOpeWFEjGHg9XvqRg+DQpYnGRQNp+z+QEF8Ev2mbSoM="
         "cyper-nix:+YuG586UwrtNkXeGiivcr5GTCbZK70ILU2YqOxUoIWw="
+        "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       ];
       auto-optimise-store = true;
       auto-allocate-uids = true;

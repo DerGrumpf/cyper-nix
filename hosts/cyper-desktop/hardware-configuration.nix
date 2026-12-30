@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  inputs,
   modulesPath,
   primaryUser,
   ...
@@ -12,6 +13,8 @@
   ];
 
   boot = {
+    kernelPackages =
+      inputs.nix-cachyos-kernel.legacyPackages.x86_64-linux.linuxPackages-cachyos-latest-x86_64-v3;
     initrd = {
       availableKernelModules = [
         "xhci_pci"
@@ -44,6 +47,8 @@
       '';
     };
   };
+
+  programs.gamemode.enable = true;
 
   fileSystems = {
     "/" = {

@@ -97,20 +97,26 @@
     # declarative Jellyfin
     declarative-jellyfin.url = "github:Sveske-Juice/declarative-jellyfin";
 
+    # Alternative Floorp Implementation
     floorp = {
       url = "github:Floorp-Projects/Floorp-Nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Why not?
     desktop-migu = {
       url = "github:mercen-lee/desktop-migu";
       flake = false;
     };
 
+    # My package
     xrcon = {
       url = "git+https://git.cyperpunk.de/DerGrumpf/xrcon-rs.git";
       inputs.nixpkgs-x86_64-darwin.follows = "nixpkgs";
     };
+
+    # Alternative Kernel from CachyOS
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
   outputs =
