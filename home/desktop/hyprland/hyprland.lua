@@ -86,6 +86,7 @@ local autostart = {
 	"vesktop",
 	"kitty",
 	"obsidian",
+	"helium",
 }
 
 hl.on("hyprland.start", function()
