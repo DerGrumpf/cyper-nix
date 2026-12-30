@@ -1,0 +1,22 @@
+@import "~/.config/rofi/custom.rasi"
+
+window {
+    width:            396px;    /* matches the image's aspect ratio */
+    height:           700px;
+    background-image: url("~/.config/rofi/weather.png", height);
+}
+mainbox {
+    orientation: vertical;
+    children:    [ "dummy", "message", "dummy" ];    /* centers the panel */
+}
+message {
+    expand:  false;
+    padding: 20px;
+}
+textbox {
+    expand:           false;
+    padding:          20px;
+    border-radius:    10px;
+    background-color: #1e1e2ecc;    /* last two digits = opacity */
+    text-color:       #cdd6f4;
+}

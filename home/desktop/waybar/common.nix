@@ -154,16 +154,27 @@
       '';
       interval = 120;
       on-click = ''
-        data=$(curl -sf --max-time 10 "https://api.openweathermap.org/data/2.5/weather?lat=52.281311&lon=10.527029&appid=$(cat ~/.config/sops-nix/secrets/system/openweather)&units=metric&lang=en")
-        city=$(echo "$data" | jq -r '.name')
-        temp=$(echo "$data" | jq -r '.main.temp')
-        feels=$(echo "$data" | jq -r '.main.feels_like')
-        humidity=$(echo "$data" | jq -r '.main.humidity')
-        wind=$(echo "$data" | jq -r '.wind.speed')
-        clouds=$(echo "$data" | jq -r '.clouds.all')
-        sunrise=$(echo "$data" | jq -r '.sys.sunrise | strftime("%H:%M")')
-        sunset=$(echo "$data" | jq -r '.sys.sunset | strftime("%H:%M")')
-        notify-send "$city" "Temperature: $temp °C\nFeels Like: $feels °C\nHumidity: $humidity%\nWind: $wind m/s\nClouds: $clouds%\nSunrise at: $sunrise\nSunset at: $sunset" -u normal --icon="$HOME/Pictures/Avatar/miku_window_no_bg.png"
+        data=$(curl -sf --max-time 10 "https://api.openweathermap.org/data/2.5/weather?lat=52.281311&lon=10.527029&appid=$(cat ~/.config/sops-nix/secrets/system/openweather)&units=metric&lang=en") || { notify-send "Weather" "Request failed"; exit 1; }
+
+        text=$(echo "$data" | jq -r '
+          def c($col; $v): "<span foreground=\"\($col)\">\($v)</span>";
+          def temp: if . < 0 then "#89b4fa" elif . < 10 then "#89dceb" elif . < 20 then "#a6e3a1" elif . < 28 then "#fab387" else "#f38ba8" end;
+          def hum: if . < 30 then "#fab387" elif . <= 60 then "#a6e3a1" else "#89b4fa" end;
+          def wind: if . < 5 then "#a6e3a1" elif . < 11 then "#f9e2af" else "#f38ba8" end;
+          def cloud: if . < 25 then "#f9e2af" elif . < 70 then "#94e2d5" else "#9399b2" end;
+
+          "\uf041  \(.name | @html)",
+          "",
+          "\uf2c9  Temperature  \(c(.main.temp | temp; "\(.main.temp) °C"))",
+          "\uf007  Feels like   \(c(.main.feels_like | temp; "\(.main.feels_like) °C"))",
+          "\ue373  Humidity     \(c(.main.humidity | hum; "\(.main.humidity) %"))",
+          "\ue34b  Wind         \(c(.wind.speed | wind; "\(.wind.speed) m/s"))",
+          "\uf0c2  Clouds       \(c(.clouds.all | cloud; "\(.clouds.all) %"))",
+          "\ue34c  Sunrise      \(c("#f9e2af"; .sys.sunrise | strflocaltime("%H:%M")))",
+          "\ue34d  Sunset       \(c("#fab387"; .sys.sunset | strflocaltime("%H:%M")))"
+        ')
+
+        rofi -dmenu -theme ~/.config/rofi/weather.rasi -mesg "$text" < /dev/null
       '';
     };
 
