@@ -226,6 +226,25 @@ for direction, dispatcher in pairs(gestures) do
 	hl.gesture({ fingers = 3, direction = direction, action = on_pinned(dispatcher) })
 end
 
+-- 4 fingers: up/down = volume, left/right = track,
+-- pinch in = mute toggle, pinch out = 100%
+for direction, command in pairs({
+	up = "pamixer -i 10",
+	down = "pamixer -d 10",
+	right = "playerctl next",
+	left = "playerctl previous",
+	pinchin = "pamixer -t",
+	pinchout = "pamixer -u; pamixer --set-volume 100",
+}) do
+	hl.gesture({
+		fingers = 4,
+		direction = direction,
+		action = function()
+			hl.exec_cmd(command)
+		end,
+	})
+end
+
 -- ── Window Rules ─────────────────────────────────────────────────────────────
 
 local window_rules = {
