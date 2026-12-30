@@ -179,7 +179,7 @@
     };
 
     "custom/wallpaper" = {
-      format = "【{} 】";
+      format = "【{}】";
       exec = "basename $(awww query | grep -oP 'image: \\K.*')";
       interval = 5;
       on-click = "waypaper";
