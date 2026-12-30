@@ -8,6 +8,7 @@
     accent = "sky";
     flavor = "mocha";
     cache.enable = true;
+    plymouth.enable = true;
     cursors = {
       enable = false;
       accent = "sapphire";
